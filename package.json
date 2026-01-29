@@ -1,7 +1,7 @@
 {
   "name": "polysaas",
   "version": "1.0.0",
-  "description": "Hi. I'm a starter theme for WordPress.",
+  "description": "Professional multipurpose WordPress theme for SaaS, agencies, and businesses.",
   "author": "UniStudio",
   "license": "GPL-2.0-or-later",
   "rtlcssConfig": {
@@ -18,12 +18,15 @@
     "map": false
   },
   "scripts": {
+    "tw:watch": "npx @tailwindcss/cli -i ./src/css/main.css -o ./assets/css/frontend/tailwind.css --watch",
+    "tw:build": "npx @tailwindcss/cli -i ./src/css/main.css -o ./assets/css/frontend/tailwind.css --minify",
     "build-sass": "sass --no-source-map --style=compressed sass/style.scss assets/css/frontend/theme.css",
     "watch-sass": "sass --watch --no-source-map sass/style.scss assets/css/frontend/theme.css",
     "watch-sass-woo": "sass --watch --no-source-map sass/woo.scss assets/css/frontend/theme-woo.css",
     "watch-sass-purge": "sass --watch sass/style.scss:assets/css/frontend/theme.css",
     "build-css-purge": "sass sass/style.scss assets/css/frontend/theme.css && postcss assets/css/frontend/theme.css --use @fullhuman/postcss-purgecss -o assets/css/frontend/theme.min.css",
-    "watch": "sass --watch --source-map sass/style.scss style.css",
+    "watch": "concurrently \"npm run tw:watch\" \"npm run watch-sass\"",
+    "build": "npm run tw:build && npm run build-sass",
     "compile:css": "sass sass/style.scss assets/css/frontend/theme.css && stylelint '*.css' --fix || true",
     "compile:rtl": "rtlcss assets/css/frontend/theme.css assets/css/frontend/theme-rtl.css",
     "lint:scss": "wp-scripts lint-style 'assets/scss/**/*.scss'",
@@ -38,9 +41,12 @@
     "purgecss-webpack-plugin": "^7.0.2"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
     "@wordpress/scripts": "^19.2.2",
+    "concurrently": "^9.1.2",
     "dir-archiver": "^1.1.1",
     "rtlcss": "^3.5.0",
-    "sass": "npm:sass-embedded@^1.57.1"
+    "sass": "npm:sass-embedded@^1.57.1",
+    "tailwindcss": "^4.1.0"
   }
 }

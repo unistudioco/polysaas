@@ -1,0 +1,877 @@
+/* ================================================================
+ * Unicore Components - Core UI Components
+ * These are the uc-* prefixed component classes that work with
+ * the Unicore JavaScript framework (data-uc-* attributes)
+ * ================================================================ */
+
+/* ----------------------------------------------------------------
+ * Accordion Component
+ * Works with: data-uc-accordion
+ * ---------------------------------------------------------------- */
+.uc-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.uc-accordion> :nth-child(n+2) {
+    margin: 0 !important;
+}
+
+.uc-accordion-title {
+    position: relative;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    color: var(--uc-gray-900, #1c1c1c);
+}
+
+.uc-accordion-title:hover {
+    color: var(--uc-gray-900, #1c1c1c);
+    opacity: 0.75;
+}
+
+.uc-accordion-title::before {
+    content: "\e903";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    font-family: 'Unicons';
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    text-transform: none;
+    line-height: 1;
+    transform: translateY(-50%) rotate(0deg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: transform 200ms ease;
+    background-color: rgba(155, 155, 155, 25%);
+    border-radius: 100%;
+}
+
+.uc-accordion>*.uc-open .uc-accordion-title::before {
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.uc-accordion-divider {
+    --divider-gap: 32px;
+}
+
+.uc-accordion-divider>*+*::before {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--uc-border-color, rgb(135 135 135 / 15%));
+    transform: translateY(calc(var(--divider-gap) / 2 * -1));
+}
+
+[dir=rtl] .uc-accordion-title::before {
+    right: auto;
+    left: 0;
+}
+
+.uc-accordion.uc-accordion-chevron .uc-accordion-title::before {
+    content: "\e940";
+    background: none;
+    font-size: 80%;
+    font-weight: bold;
+}
+
+.uc-accordion.uc-accordion-chevron>*.uc-open .uc-accordion-title::before {
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+/* ----------------------------------------------------------------
+ * Navbar Component
+ * Works with: data-uc-navbar, data-uc-dropdown
+ * ---------------------------------------------------------------- */
+.uc-navbar {
+    z-index: 1;
+}
+
+.uc-navbar .uc-navbar-left,
+.uc-navbar .uc-navbar-right,
+.uc-navbar [class*=uc-navbar-center] {
+    gap: 1.5rem;
+}
+
+.uc-navbar-nav>li>a {
+    position: relative;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+    padding: 0;
+}
+
+.uc-navbar-nav>li.uc-active>a::before {
+    opacity: 1;
+}
+
+.uc-navbar-nav>li:hover>a,
+.uc-navbar-nav>li>a[aria-expanded=true] {
+    color: inherit;
+    opacity: 0.75;
+}
+
+.uc-navbar-dropdown {
+    background-color: white;
+    color: inherit;
+    min-width: 250px;
+    padding: 0;
+    box-shadow: 0 4px 16px -8px rgb(0 0 0 / 20%);
+    border-radius: var(--radius, 8px);
+}
+
+.uc-navbar-dropdown-nav>li>a {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium, 500);
+    color: inherit;
+}
+
+.uc-navbar-dropdown-nav>li:hover>a {
+    color: inherit;
+}
+
+.uc-navbar-dropdown-nav>li.uc-active>a,
+.uc-navbar-dropdown-nav .uc-nav-header {
+    color: inherit;
+}
+
+.uc-navbar-dropdown-nav .uc-nav-header {
+    text-transform: capitalize;
+    font-weight: var(--font-weight-bold, 700);
+    font-size: 1rem;
+}
+
+.uc-navbar-dropdown-nav .uc-nav-divider {
+    border-color: inherit;
+    opacity: 0.15;
+}
+
+.uc-navbar-dropdown-stack .uc-navbar-dropdown-grid>* {
+    width: 100% !important;
+}
+
+.uc-navbar-dropdown-width-2:not(.uc-navbar-dropdown-stack) {
+    width: 500px;
+}
+
+.uc-navbar-dropdown-width-3:not(.uc-navbar-dropdown-stack) {
+    width: 750px;
+}
+
+.uc-navbar-dropdown-width-4:not(.uc-navbar-dropdown-stack) {
+    width: 1000px;
+}
+
+.uc-navbar-dropdown-width-5:not(.uc-navbar-dropdown-stack) {
+    width: 1250px;
+}
+
+.uc-navbar-container {
+    transition: 0.1s ease-in-out;
+    transition-property: background-color;
+}
+
+.uc-navbar-container:not(.uc-navbar-transparent) {
+    background-color: inherit;
+}
+
+.uc-navbar .uc-navbar-item {
+    font-family: inherit !important;
+}
+
+.uc-navbar-item,
+.uc-navbar-nav>li>a,
+.uc-navbar-toggle {
+    font-family: inherit !important;
+    padding: 0;
+    min-height: var(--uc-nav-height, 48px) !important;
+}
+
+.uc-navbar-float {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.uc-navbar-switcher-nav li>a {
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.uc-navbar-switcher-nav li>a:hover {
+    color: inherit;
+    opacity: 1;
+}
+
+.uc-nav.uc-navbar-sub {
+    position: absolute;
+    top: calc(0px - 1rem);
+    left: 100%;
+    padding: 0;
+    min-width: 250px;
+    background: white;
+    color: inherit;
+    box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius, 8px);
+    visibility: hidden;
+    opacity: 0;
+    transition: all 250ms ease 250ms;
+}
+
+.uc-nav.uc-navbar-dropdown-nav {
+    padding: 1rem 0;
+}
+
+.uc-nav.uc-navbar-dropdown-nav>li>a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    transition: all 250ms ease;
+}
+
+.uc-nav.uc-navbar-dropdown-nav>li:hover>a {
+    background-color: #f5f5f5;
+}
+
+.uc-nav.uc-navbar-dropdown-nav>li.uc-parent {
+    position: relative;
+}
+
+.uc-nav.uc-navbar-dropdown-nav>li.uc-parent>a:after {
+    content: "\e942";
+    font-family: "Unicons";
+    transition: all 250ms ease;
+}
+
+.uc-nav.uc-navbar-dropdown-nav>li.uc-parent:hover>.uc-navbar-sub {
+    visibility: visible;
+    opacity: 1;
+    transition: all 250ms ease 0s;
+}
+
+.uc-nav.uc-navbar-dropdown-nav>li.uc-parent:hover>a:after {
+    transform: rotate(45deg);
+}
+
+/* RTL Support */
+html[dir=rtl] .uc-navbar-right {
+    margin-left: unset;
+    margin-right: auto;
+}
+
+html[dir=rtl] .uc-navbar-left {
+    margin-right: unset;
+    margin-left: auto;
+}
+
+/* ----------------------------------------------------------------
+ * Button Component
+ * Works with: uc-button class
+ * ---------------------------------------------------------------- */
+.uc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--uc-font-secondary, inherit);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: var(--radius, 8px);
+    transition: all 200ms ease;
+    white-space: nowrap;
+    height: var(--sizes-button-height, 48px);
+    padding-inline: var(--sizes-button-px, 1rem);
+    font-size: var(--sizes-button-text, 1rem);
+}
+
+.uc-button:hover {
+    opacity: 0.85;
+}
+
+.uc-button:disabled,
+.uc-button.uc-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.uc-button-primary {
+    background-color: var(--color-primary, #553cdf);
+    color: white;
+}
+
+.uc-button-secondary {
+    background-color: var(--color-secondary, #d946ef);
+    color: white;
+}
+
+.uc-button-outline {
+    background-color: transparent;
+    border-color: currentColor;
+}
+
+/* ----------------------------------------------------------------
+ * Card Component
+ * ---------------------------------------------------------------- */
+.uc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius, 8px);
+    overflow: hidden;
+}
+
+.uc-card-body {
+    flex: 1;
+    padding: var(--spacing-md, 2rem);
+}
+
+.uc-card-header,
+.uc-card-footer {
+    padding: var(--spacing-sm, 1.5rem);
+}
+
+/* ----------------------------------------------------------------
+ * Header Component
+ * Works with: data-uc-sticky
+ * ---------------------------------------------------------------- */
+.uc-header {
+    position: relative;
+    z-index: 980;
+}
+
+.uc-header-sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+/* ----------------------------------------------------------------
+ * Tab Component
+ * Works with: data-uc-tab
+ * ---------------------------------------------------------------- */
+.uc-tab {
+    display: flex;
+    gap: 1rem;
+}
+
+.uc-tab>*>a {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--tab-padding, 5px);
+    font-size: var(--sizes-form-medium-text, 1rem);
+    font-weight: 700;
+    color: var(--uc-gray-700, #59585d);
+    text-decoration: none;
+    transition: color 200ms ease;
+}
+
+.uc-tab>*>a:hover {
+    color: var(--uc-gray-800, #3c3c3c);
+}
+
+.uc-tab>*.uc-active>a {
+    color: var(--uc-gray-900, #1c1c1c);
+}
+
+/* ----------------------------------------------------------------
+ * Modal Component
+ * Works with: data-uc-modal
+ * ---------------------------------------------------------------- */
+.uc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.uc-modal.uc-open {
+    display: flex;
+}
+
+.uc-modal-dialog {
+    position: relative;
+    background: white;
+    border-radius: var(--radius, 8px);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.uc-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1;
+}
+
+/* ----------------------------------------------------------------
+ * Offcanvas Component
+ * Works with: data-uc-offcanvas
+ * ---------------------------------------------------------------- */
+.uc-offcanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+}
+
+.uc-offcanvas.uc-open {
+    display: block;
+}
+
+.uc-offcanvas-bar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 300px;
+    background: white;
+    padding: 2rem;
+    transform: translateX(-100%);
+    transition: transform 300ms ease;
+}
+
+.uc-offcanvas-bar-right {
+    right: 0;
+    transform: translateX(100%);
+}
+
+.uc-offcanvas.uc-open .uc-offcanvas-bar {
+    transform: translateX(0);
+}
+
+.uc-offcanvas-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* ----------------------------------------------------------------
+ * Section Component
+ * ---------------------------------------------------------------- */
+.uc-section {
+    box-sizing: border-box;
+    padding-top: var(--spacing-xl, 3rem);
+    padding-bottom: var(--spacing-xl, 3rem);
+}
+
+.uc-section-small {
+    padding-top: var(--spacing-md, 2rem);
+    padding-bottom: var(--spacing-md, 2rem);
+}
+
+.uc-section-large {
+    padding-top: var(--spacing-3xl, 4rem);
+    padding-bottom: var(--spacing-3xl, 4rem);
+}
+
+.uc-section-xlarge {
+    padding-top: var(--spacing-5xl, 8rem);
+    padding-bottom: var(--spacing-5xl, 8rem);
+}
+
+/* ----------------------------------------------------------------
+ * Container Component
+ * ---------------------------------------------------------------- */
+.uc-container {
+    box-sizing: content-box;
+    max-width: var(--container-lg, 1376px);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.uc-container-xsmall {
+    max-width: var(--container-xs, 784px);
+}
+
+.uc-container-small {
+    max-width: var(--container-sm, 992px);
+}
+
+.uc-container-large {
+    max-width: var(--container-lg, 1376px);
+}
+
+.uc-container-xlarge {
+    max-width: var(--container-xl, 1600px);
+}
+
+.uc-container-expand {
+    max-width: none;
+}
+
+/* ----------------------------------------------------------------
+ * Grid Component
+ * ---------------------------------------------------------------- */
+.uc-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.uc-grid>* {
+    margin: 0;
+}
+
+.uc-grid-small {
+    gap: var(--spacing-sm, 1.5rem);
+}
+
+.uc-grid-medium {
+    gap: var(--spacing-md, 2rem);
+}
+
+.uc-grid-large {
+    gap: var(--spacing-lg, 2.5rem);
+}
+
+.uc-grid-collapse {
+    gap: 0;
+}
+
+/* ----------------------------------------------------------------
+ * Icon Box Component
+ * ---------------------------------------------------------------- */
+.uc-icon-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.uc-icon-box-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ----------------------------------------------------------------
+ * Image Box Component
+ * ---------------------------------------------------------------- */
+.uc-image-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.uc-image-box-image {
+    transition: transform 300ms ease;
+}
+
+.uc-image-box:hover .uc-image-box-image {
+    transform: scale(1.05);
+}
+
+/* ----------------------------------------------------------------
+ * Alert Component
+ * ---------------------------------------------------------------- */
+.uc-alert {
+    padding: 15px;
+    border-radius: var(--radius, 8px);
+    background: var(--uc-gray-100, #f5f5f5);
+    color: var(--uc-gray-900, #1c1c1c);
+}
+
+.uc-alert-success {
+    background: color-mix(in srgb, var(--color-success) 15%, white);
+    color: var(--color-success, #4CAF50);
+}
+
+.uc-alert-warning {
+    background: color-mix(in srgb, var(--color-warning) 15%, white);
+    color: var(--color-warning, #ffb307);
+}
+
+.uc-alert-danger {
+    background: color-mix(in srgb, var(--color-danger) 15%, white);
+    color: var(--color-danger, #e44b4b);
+}
+
+/* ----------------------------------------------------------------
+ * Logo Component
+ * ---------------------------------------------------------------- */
+.uc-logo {
+    display: inline-flex;
+    font-size: inherit;
+    text-decoration: none;
+}
+
+.uc-logo img {
+    max-height: var(--uc-logo-height, 40px);
+    width: auto;
+}
+
+/* ----------------------------------------------------------------
+ * Slider Component (Swiper integration)
+ * ---------------------------------------------------------------- */
+.uc-slider {
+    position: relative;
+}
+
+.uc-slider-nav {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.uc-slider-nav-prev,
+.uc-slider-nav-next {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--uc-gray-100, #f5f5f5);
+    transition: all 200ms ease;
+}
+
+.uc-slider-nav-prev:hover,
+.uc-slider-nav-next:hover {
+    background: var(--uc-gray-200, #e5e5e5);
+}
+
+/* Swiper Specific Styles */
+.swiper-hide-wrap .swiper-slide .swiper-hide {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0.3s, opacity 0.3s;
+}
+
+.swiper-hide-wrap .swiper-slide:not(.swiper-slide-active) .swiper-hide {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.swiper-opacity .swiper-slide {
+    opacity: 0.4;
+}
+
+.swiper-opacity .swiper-slide.swiper-slide-thumb-active {
+    opacity: 1;
+}
+
+.swiper-triangle .swiper-slide.swiper-slide-thumb-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-width: 10px 12px 0 12px;
+    border-style: solid;
+    border-color: var(--uc-gray-100, #f5f5f5) transparent transparent transparent;
+    transform: translateX(-50%);
+}
+
+.swiper-wrapper {
+    will-change: transform;
+}
+
+.swiper-nav-hide {
+    opacity: 0.2;
+    cursor: default !important;
+}
+
+.swiper.swiper-match .swiper-slide {
+    height: auto !important;
+}
+
+.swiper-thumbs .swiper-slide {
+    cursor: pointer;
+}
+
+.swiper-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background-color: rgb(150 150 150 / 100%);
+    opacity: 0.25;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: currentColor;
+    opacity: 1;
+}
+
+.swiper-slide-thumb-active {
+    color: currentColor;
+}
+
+.swiper-pagination-fraction,
+.swiper-pagination-custom,
+.swiper-horizontal>.swiper-pagination-bullets {
+    bottom: 0 !important;
+}
+
+.swiper-progress-bar {
+    position: relative;
+    width: 100%;
+    display: block;
+    z-index: 1;
+    height: 3px;
+}
+
+.swiper-progress-bar .slide_progress-bar {
+    position: absolute;
+    height: 3px;
+    background: var(--uc-gray-200, #e5e5e5);
+    width: auto;
+    clear: both;
+    opacity: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-radius: 5px;
+}
+
+.swiper-progress-bar .slide_progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--color-primary, #553cdf);
+    width: 0;
+    height: 100%;
+    border-radius: 5px;
+}
+
+.swiper-progress-bar.active .slide_progress-bar {
+    opacity: 1;
+}
+
+.swiper-progress-bar.animate .slide_progress-bar::after {
+    width: 100%;
+    transition: width linear;
+    transition-delay: unset;
+    transition-duration: 5s;
+}
+
+/* ----------------------------------------------------------------
+ * Lightbox Component
+ * Works with: data-uc-lightbox
+ * ---------------------------------------------------------------- */
+.uc-lightbox-toolbar.uc-lightbox-caption {
+    padding: 16px;
+}
+
+.uc-lightbox-toolbar-icon.uc-close {
+    background-color: var(--uc-gray-800, #3c3c3c);
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    border-radius: 100%;
+}
+
+.uc-lightbox-toolbar-icon.uc-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+.uc-lightbox-toolbar-icon.uc-close svg>* {
+    stroke: white;
+}
+
+.uc-lightbox-button {
+    background-color: var(--uc-gray-800, #3c3c3c);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.uc-lightbox-button svg>* {
+    stroke: white;
+}
+
+/* ----------------------------------------------------------------
+ * Scrollspy classes
+ * Works with: data-uc-scrollspy
+ * ---------------------------------------------------------------- */
+.uc-scrollspy-inview {
+    animation-fill-mode: forwards;
+}
+
+/* ----------------------------------------------------------------
+ * State Classes
+ * ---------------------------------------------------------------- */
+.uc-active {
+    /* Active state - typically set by JS */
+}
+
+.uc-open {
+    /* Open state for accordions, dropdowns, etc. */
+}
+
+.uc-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.uc-hidden {
+    display: none !important;
+}
+
+.uc-invisible {
+    visibility: hidden !important;
+}
+
+/* ----------------------------------------------------------------
+ * Close Button
+ * ---------------------------------------------------------------- */
+.uc-close {
+    color: inherit;
+    cursor: pointer;
+    transition: opacity 200ms ease;
+}
+
+.uc-close:hover {
+    opacity: 0.7;
+}
+
+/* ----------------------------------------------------------------
+ * Text Alignment (with RTL support)
+ * ---------------------------------------------------------------- */
+.uc-text-right {
+    text-align: right;
+}
+
+.uc-text-center {
+    text-align: center;
+}
+
+.uc-text-left {
+    text-align: left;
+}
+
+[dir=rtl] .uc-text-right {
+    text-align: left !important;
+}
+
+[dir=rtl] .uc-text-left {
+    text-align: right !important;
+}

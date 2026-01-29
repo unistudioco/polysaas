@@ -1,0 +1,867 @@
+/* ================================================================
+ * PolySaaS Theme - TailwindCSS v4 Entry Point
+ * Hybrid approach: TailwindCSS utilities + Unicore components
+ * ================================================================ */
+
+/* Import Tailwind with important utilities to override unicore.min.css */
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------
+ * Content Sources for Class Scanning
+ * ---------------------------------------------------------------- */
+@source "../../**/*.php";
+@source "../../template-parts/**/*.php";
+@source "../../inc/**/*.php";
+@source "../../woocommerce/**/*.php";
+@source "../../../../plugins/unistudio-core/**/*.php";
+
+/* ----------------------------------------------------------------
+ * Theme Configuration
+ * ---------------------------------------------------------------- */
+@theme {
+  /* Breakpoints - matching current Unicore system */
+  --breakpoint-xs: 0px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+
+  /* Spacing - matching current Unicore spacing scale */
+  --spacing-narrow: 0.25rem;
+  /* 4px */
+  --spacing-2xs: 0.5rem;
+  /* 8px */
+  --spacing-xs: 1rem;
+  /* 16px */
+  --spacing-sm: 1.5rem;
+  /* 24px */
+  --spacing-md: 2rem;
+  /* 32px */
+  --spacing-lg: 2.5rem;
+  /* 40px */
+  --spacing-xl: 3rem;
+  /* 48px */
+  --spacing-2xl: 3.5rem;
+  /* 56px */
+  --spacing-3xl: 4rem;
+  /* 64px */
+  --spacing-4xl: 5rem;
+  /* 80px */
+  --spacing-5xl: 8rem;
+  /* 128px */
+
+  /* Border Radius */
+  --radius: 8px;
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+
+  /* Theme Colors - Primary palette */
+  --color-primary: #553cdf;
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #8b5cf6;
+  --color-primary-600: #7c3aed;
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
+
+  /* Theme Colors - Secondary */
+  --color-secondary: #d946ef;
+  --color-secondary-50: #fdf4ff;
+  --color-secondary-100: #fae8ff;
+  --color-secondary-200: #f5d0fe;
+  --color-secondary-300: #f0abfc;
+  --color-secondary-400: #e879f9;
+  --color-secondary-500: #d946ef;
+  --color-secondary-600: #c026d3;
+  --color-secondary-700: #a21caf;
+  --color-secondary-800: #86198f;
+  --color-secondary-900: #701a75;
+
+  /* Semantic Colors */
+  --color-info: #0099cc;
+  --color-success: #4CAF50;
+  --color-warning: #ffb307;
+  --color-danger: #e44b4b;
+
+  /* Neutral Colors */
+  --color-white: #ffffff;
+  --color-gray: #59585d;
+  --color-muted: #868990;
+  --color-darkgray: #1c1c1c;
+  --color-graylight: #f5f5f5;
+  --color-black: #000000;
+
+  /* Container widths */
+  --container-xs: 784px;
+  --container-sm: 992px;
+  --container-md: 1200px;
+  --container-lg: 1376px;
+  --container-xl: 1600px;
+
+  /* Typography - Font Families */
+  --font-primary: 'Sunsive', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-secondary: 'Sunsive', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;
+
+  /* Typography - Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Body typography */
+  --body-font-family: var(--font-primary);
+  --body-font-weight: var(--font-weight-normal);
+  --body-line-height: 1.6;
+  --body-font-size: 1rem;
+
+  /* Body Colors */
+  --body-bg-color: var(--color-white);
+  --body-text-color: var(--color-gray);
+
+  /* Heading typography */
+  --heading-font-family: var(--font-secondary);
+  --heading-font-weight: var(--font-weight-semibold);
+  --heading-line-height: 1.2;
+  --heading-letter-spacing: -0.02em;
+
+  /* Heading sizes */
+  --font-size-h1: clamp(2.25rem, 4vw + 1rem, 3.5rem);
+  --font-size-h2: clamp(1.875rem, 3vw + 0.75rem, 2.75rem);
+  --font-size-h3: clamp(1.5rem, 2vw + 0.5rem, 2rem);
+  --font-size-h4: clamp(1.25rem, 1.5vw + 0.5rem, 1.5rem);
+  --font-size-h5: 1.125rem;
+  --font-size-h6: 1rem;
+
+  /* Heading Colors */
+  --heading-color: var(--color-darkgray);
+
+  /* Shadows */
+  --shadow-xs: 0 0.125rem 0.25rem -0.1rem rgb(0 0 0 / 15%);
+  --shadow-sm: 0 0.25rem 0.5rem -0.1rem rgb(0 0 0 / 15%);
+  --shadow-md: 0 0.5rem 1rem -0.1rem rgb(0 0 0 / 15%);
+  --shadow-lg: 0 1rem 1.5rem -0.1rem rgb(0 0 0 / 15%);
+  --shadow-xl: 0 1.5rem 2rem -0.1rem rgb(0 0 0 / 15%);
+  --shadow-2xl: 0 2rem 2.5rem -0.1rem rgb(0 0 0 / 15%);
+
+  /* Transitions */
+  --transition-fast: 150ms;
+  --transition-base: 300ms;
+  --transition-slow: 500ms;
+}
+
+/* ----------------------------------------------------------------
+ * Dark Mode Variant
+ * Supports .uc-dark class and data-uc-theme="dark" attribute
+ * ---------------------------------------------------------------- */
+@variant dark (&:where(.uc-dark, .uc-dark *, [data-uc-theme="dark"], [data-uc-theme="dark"] *));
+
+/* ----------------------------------------------------------------
+ * Import Unicore Component Styles
+ * These contain the uc-* component classes that work with Unicore JS
+ * ---------------------------------------------------------------- */
+@import './unicore/base.css';
+@import './unicore/layout.css';
+@import './unicore/components.css';
+@import './unicore/animations.css';
+
+/* ----------------------------------------------------------------
+ * Custom Utilities Layer
+ * Additional utilities that extend Tailwind
+ * ---------------------------------------------------------------- */
+@layer utilities {
+
+  /* Text balance for better typography */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Container utilities matching Unicore */
+  .container-xs {
+    max-width: var(--container-xs);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .container-sm {
+    max-width: var(--container-sm);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .container-md {
+    max-width: var(--container-md);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .container-lg {
+    max-width: var(--container-lg);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .container-xl {
+    max-width: var(--container-xl);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  /* GPU acceleration for animations */
+  .gpu {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* Stack Utilities - Flexbox layout shortcuts */
+  /* hstack: horizontal stack (row direction) */
+  .hstack {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* vstack: vertical stack (column direction) */
+  .vstack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* cstack: centered stack (centered in both directions) */
+  .cstack {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Responsive stack variants - sm (576px) */
+  @media (min-width: 576px) {
+    .sm\:hstack {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .sm\:vstack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sm\:cstack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* Responsive stack variants - md (768px) */
+  @media (min-width: 768px) {
+    .md\:hstack {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .md\:vstack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .md\:cstack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* Responsive stack variants - lg (992px) */
+  @media (min-width: 992px) {
+    .lg\:hstack {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .lg\:vstack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lg\:cstack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* Responsive stack variants - xl (1200px) */
+  @media (min-width: 1200px) {
+    .xl\:hstack {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .xl\:vstack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .xl\:cstack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* Responsive stack variants - 2xl (1400px) */
+  @media (min-width: 1400px) {
+    .\32xl\:hstack {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .\32xl\:vstack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .\32xl\:cstack {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  /* Grid system - Bootstrap compatible */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 0;
+    margin-right: calc(-0.5 * var(--gutter-x, 1.5rem));
+    margin-left: calc(-0.5 * var(--gutter-x, 1.5rem));
+  }
+
+  .row>* {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-right: calc(var(--gutter-x, 1.5rem) * 0.5);
+    padding-left: calc(var(--gutter-x, 1.5rem) * 0.5);
+    margin-top: var(--gutter-y, 0);
+  }
+
+  /* Grid gutter utilities */
+  .g-0,
+  .gx-0 {
+    --gutter-x: 0;
+  }
+
+  .g-0,
+  .gy-0 {
+    --gutter-y: 0;
+  }
+
+  .g-1,
+  .gx-1 {
+    --gutter-x: 0.25rem;
+  }
+
+  .g-1,
+  .gy-1 {
+    --gutter-y: 0.25rem;
+  }
+
+  .g-2,
+  .gx-2 {
+    --gutter-x: 0.5rem;
+  }
+
+  .g-2,
+  .gy-2 {
+    --gutter-y: 0.5rem;
+  }
+
+  .g-3,
+  .gx-3 {
+    --gutter-x: 1rem;
+  }
+
+  .g-3,
+  .gy-3 {
+    --gutter-y: 1rem;
+  }
+
+  .g-4,
+  .gx-4 {
+    --gutter-x: 1.5rem;
+  }
+
+  .g-4,
+  .gy-4 {
+    --gutter-y: 1.5rem;
+  }
+
+  .g-5,
+  .gx-5 {
+    --gutter-x: 3rem;
+  }
+
+  .g-5,
+  .gy-5 {
+    --gutter-y: 3rem;
+  }
+
+  /* Column classes */
+  .col {
+    flex: 1 0 0%;
+  }
+
+  .col-auto {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .col-1 {
+    flex: 0 0 auto;
+    width: 8.33333333%;
+  }
+
+  .col-2 {
+    flex: 0 0 auto;
+    width: 16.66666667%;
+  }
+
+  .col-3 {
+    flex: 0 0 auto;
+    width: 25%;
+  }
+
+  .col-4 {
+    flex: 0 0 auto;
+    width: 33.33333333%;
+  }
+
+  .col-5 {
+    flex: 0 0 auto;
+    width: 41.66666667%;
+  }
+
+  .col-6 {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+
+  .col-7 {
+    flex: 0 0 auto;
+    width: 58.33333333%;
+  }
+
+  .col-8 {
+    flex: 0 0 auto;
+    width: 66.66666667%;
+  }
+
+  .col-9 {
+    flex: 0 0 auto;
+    width: 75%;
+  }
+
+  .col-10 {
+    flex: 0 0 auto;
+    width: 83.33333333%;
+  }
+
+  .col-11 {
+    flex: 0 0 auto;
+    width: 91.66666667%;
+  }
+
+  .col-12 {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  /* Responsive columns - sm */
+  @media (min-width: 576px) {
+    .col-sm {
+      flex: 1 0 0%;
+    }
+
+    .col-sm-auto {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .col-sm-1 {
+      flex: 0 0 auto;
+      width: 8.33333333%;
+    }
+
+    .col-sm-2 {
+      flex: 0 0 auto;
+      width: 16.66666667%;
+    }
+
+    .col-sm-3 {
+      flex: 0 0 auto;
+      width: 25%;
+    }
+
+    .col-sm-4 {
+      flex: 0 0 auto;
+      width: 33.33333333%;
+    }
+
+    .col-sm-5 {
+      flex: 0 0 auto;
+      width: 41.66666667%;
+    }
+
+    .col-sm-6 {
+      flex: 0 0 auto;
+      width: 50%;
+    }
+
+    .col-sm-7 {
+      flex: 0 0 auto;
+      width: 58.33333333%;
+    }
+
+    .col-sm-8 {
+      flex: 0 0 auto;
+      width: 66.66666667%;
+    }
+
+    .col-sm-9 {
+      flex: 0 0 auto;
+      width: 75%;
+    }
+
+    .col-sm-10 {
+      flex: 0 0 auto;
+      width: 83.33333333%;
+    }
+
+    .col-sm-11 {
+      flex: 0 0 auto;
+      width: 91.66666667%;
+    }
+
+    .col-sm-12 {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+  }
+
+  /* Responsive columns - md */
+  @media (min-width: 768px) {
+    .col-md {
+      flex: 1 0 0%;
+    }
+
+    .col-md-auto {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .col-md-1 {
+      flex: 0 0 auto;
+      width: 8.33333333%;
+    }
+
+    .col-md-2 {
+      flex: 0 0 auto;
+      width: 16.66666667%;
+    }
+
+    .col-md-3 {
+      flex: 0 0 auto;
+      width: 25%;
+    }
+
+    .col-md-4 {
+      flex: 0 0 auto;
+      width: 33.33333333%;
+    }
+
+    .col-md-5 {
+      flex: 0 0 auto;
+      width: 41.66666667%;
+    }
+
+    .col-md-6 {
+      flex: 0 0 auto;
+      width: 50%;
+    }
+
+    .col-md-7 {
+      flex: 0 0 auto;
+      width: 58.33333333%;
+    }
+
+    .col-md-8 {
+      flex: 0 0 auto;
+      width: 66.66666667%;
+    }
+
+    .col-md-9 {
+      flex: 0 0 auto;
+      width: 75%;
+    }
+
+    .col-md-10 {
+      flex: 0 0 auto;
+      width: 83.33333333%;
+    }
+
+    .col-md-11 {
+      flex: 0 0 auto;
+      width: 91.66666667%;
+    }
+
+    .col-md-12 {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+  }
+
+  /* Responsive columns - lg */
+  @media (min-width: 992px) {
+    .col-lg {
+      flex: 1 0 0%;
+    }
+
+    .col-lg-auto {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .col-lg-1 {
+      flex: 0 0 auto;
+      width: 8.33333333%;
+    }
+
+    .col-lg-2 {
+      flex: 0 0 auto;
+      width: 16.66666667%;
+    }
+
+    .col-lg-3 {
+      flex: 0 0 auto;
+      width: 25%;
+    }
+
+    .col-lg-4 {
+      flex: 0 0 auto;
+      width: 33.33333333%;
+    }
+
+    .col-lg-5 {
+      flex: 0 0 auto;
+      width: 41.66666667%;
+    }
+
+    .col-lg-6 {
+      flex: 0 0 auto;
+      width: 50%;
+    }
+
+    .col-lg-7 {
+      flex: 0 0 auto;
+      width: 58.33333333%;
+    }
+
+    .col-lg-8 {
+      flex: 0 0 auto;
+      width: 66.66666667%;
+    }
+
+    .col-lg-9 {
+      flex: 0 0 auto;
+      width: 75%;
+    }
+
+    .col-lg-10 {
+      flex: 0 0 auto;
+      width: 83.33333333%;
+    }
+
+    .col-lg-11 {
+      flex: 0 0 auto;
+      width: 91.66666667%;
+    }
+
+    .col-lg-12 {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+  }
+
+  /* Responsive columns - xl */
+  @media (min-width: 1200px) {
+    .col-xl {
+      flex: 1 0 0%;
+    }
+
+    .col-xl-auto {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .col-xl-1 {
+      flex: 0 0 auto;
+      width: 8.33333333%;
+    }
+
+    .col-xl-2 {
+      flex: 0 0 auto;
+      width: 16.66666667%;
+    }
+
+    .col-xl-3 {
+      flex: 0 0 auto;
+      width: 25%;
+    }
+
+    .col-xl-4 {
+      flex: 0 0 auto;
+      width: 33.33333333%;
+    }
+
+    .col-xl-5 {
+      flex: 0 0 auto;
+      width: 41.66666667%;
+    }
+
+    .col-xl-6 {
+      flex: 0 0 auto;
+      width: 50%;
+    }
+
+    .col-xl-7 {
+      flex: 0 0 auto;
+      width: 58.33333333%;
+    }
+
+    .col-xl-8 {
+      flex: 0 0 auto;
+      width: 66.66666667%;
+    }
+
+    .col-xl-9 {
+      flex: 0 0 auto;
+      width: 75%;
+    }
+
+    .col-xl-10 {
+      flex: 0 0 auto;
+      width: 83.33333333%;
+    }
+
+    .col-xl-11 {
+      flex: 0 0 auto;
+      width: 91.66666667%;
+    }
+
+    .col-xl-12 {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+  }
+
+  /* Responsive columns - 2xl */
+  @media (min-width: 1400px) {
+    .col-2xl {
+      flex: 1 0 0%;
+    }
+
+    .col-2xl-auto {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .col-2xl-1 {
+      flex: 0 0 auto;
+      width: 8.33333333%;
+    }
+
+    .col-2xl-2 {
+      flex: 0 0 auto;
+      width: 16.66666667%;
+    }
+
+    .col-2xl-3 {
+      flex: 0 0 auto;
+      width: 25%;
+    }
+
+    .col-2xl-4 {
+      flex: 0 0 auto;
+      width: 33.33333333%;
+    }
+
+    .col-2xl-5 {
+      flex: 0 0 auto;
+      width: 41.66666667%;
+    }
+
+    .col-2xl-6 {
+      flex: 0 0 auto;
+      width: 50%;
+    }
+
+    .col-2xl-7 {
+      flex: 0 0 auto;
+      width: 58.33333333%;
+    }
+
+    .col-2xl-8 {
+      flex: 0 0 auto;
+      width: 66.66666667%;
+    }
+
+    .col-2xl-9 {
+      flex: 0 0 auto;
+      width: 75%;
+    }
+
+    .col-2xl-10 {
+      flex: 0 0 auto;
+      width: 83.33333333%;
+    }
+
+    .col-2xl-11 {
+      flex: 0 0 auto;
+      width: 91.66666667%;
+    }
+
+    .col-2xl-12 {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+  }
+
+}
+
+/* ----------------------------------------------------------------
+ * Base Layer Customizations
+ * ---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+ * Base Layer Customizations
+ * Moved to src/css/unicore/base.css
+ * ---------------------------------------------------------------- */

@@ -1,0 +1,558 @@
+/* ================================================================
+ * Unicore Animations
+ * Animation classes and keyframes for the Unicore framework
+ * Works with: data-uc-scrollspy, data-uc-animate
+ * ================================================================ */
+
+/* ----------------------------------------------------------------
+ * Base Animation Setup
+ * ---------------------------------------------------------------- */
+[data-uc-animate],
+[data-uc-animate] a {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ----------------------------------------------------------------
+ * Fade Animations
+ * ---------------------------------------------------------------- */
+.uc-animation-fade {
+    animation-name: uc-fade-in;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.uc-animation-fade-out {
+    animation-name: uc-fade-out;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-fade-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Scale Animations
+ * ---------------------------------------------------------------- */
+.uc-animation-scale-up {
+    animation-name: uc-scale-up;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-scale-up {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.uc-animation-scale-down {
+    animation-name: uc-scale-down;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-scale-down {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Slide Animations - Small
+ * ---------------------------------------------------------------- */
+.uc-animation-slide-top-small {
+    animation-name: uc-slide-top-small;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-top-small {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uc-animation-slide-bottom-small {
+    animation-name: uc-slide-bottom-small;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-bottom-small {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uc-animation-slide-left-small {
+    animation-name: uc-slide-left-small;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-left-small {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.uc-animation-slide-right-small {
+    animation-name: uc-slide-right-small;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-right-small {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Slide Animations - Medium
+ * ---------------------------------------------------------------- */
+.uc-animation-slide-top-medium {
+    animation-name: uc-slide-top-medium;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-top-medium {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uc-animation-slide-bottom-medium {
+    animation-name: uc-slide-bottom-medium;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-bottom-medium {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uc-animation-slide-left-medium {
+    animation-name: uc-slide-left-medium;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-left-medium {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.uc-animation-slide-right-medium {
+    animation-name: uc-slide-right-medium;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-right-medium {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Slide Animations - Large
+ * ---------------------------------------------------------------- */
+.uc-animation-slide-top {
+    animation-name: uc-slide-top;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-top {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uc-animation-slide-bottom {
+    animation-name: uc-slide-bottom;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-bottom {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uc-animation-slide-left {
+    animation-name: uc-slide-left;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-left {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.uc-animation-slide-right {
+    animation-name: uc-slide-right;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-slide-right {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Shake Animation
+ * ---------------------------------------------------------------- */
+.uc-animation-shake {
+    animation-name: uc-shake;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-10px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(10px);
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Continuous Animations
+ * ---------------------------------------------------------------- */
+[data-uc-animate~="spin"],
+.uc-animation-spin {
+    animation: uc-spin 5s linear 0s infinite;
+}
+
+@keyframes uc-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(180deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+[data-uc-animate~="bounce"],
+.uc-animation-bounce {
+    animation: uc-bounce 2s linear 0s infinite;
+}
+
+@keyframes uc-bounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(16px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+[data-uc-animate~="fade"] {
+    animation: uc-pulse-fade 1.5s linear 0s infinite alternate;
+}
+
+@keyframes uc-pulse-fade {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+[data-uc-animate~="flash"] {
+    animation: uc-flash 1s linear 0s infinite;
+}
+
+@keyframes uc-flash {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Stroke Animation (for SVG)
+ * ---------------------------------------------------------------- */
+.uc-animation-stroke {
+    animation-name: uc-stroke;
+    animation-duration: 2s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes uc-stroke {
+    from {
+        stroke-dashoffset: var(--uc-stroke-length, 1000);
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Kenburns Animation (for images)
+ * ---------------------------------------------------------------- */
+.uc-animation-kenburns {
+    animation-name: uc-kenburns;
+    animation-duration: 15s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes uc-kenburns {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+/* ----------------------------------------------------------------
+ * Animation Modifiers
+ * ---------------------------------------------------------------- */
+.uc-animation-fast {
+    animation-duration: 0.1s !important;
+}
+
+.uc-animation-slow {
+    animation-duration: 0.5s !important;
+}
+
+.uc-animation-reverse {
+    animation-direction: reverse;
+}
+
+/* ----------------------------------------------------------------
+ * Transition Classes
+ * ---------------------------------------------------------------- */
+.uc-transition-fade {
+    transition: opacity 0.3s ease;
+}
+
+.uc-transition-fade:hover {
+    opacity: 0.7;
+}
+
+.uc-transition-scale-up {
+    transition: transform 0.3s ease;
+}
+
+.uc-transition-scale-up:hover {
+    transform: scale(1.1);
+}
+
+.uc-transition-scale-down {
+    transition: transform 0.3s ease;
+}
+
+.uc-transition-scale-down:hover {
+    transform: scale(0.9);
+}
+
+.uc-transition-slide-top {
+    transition: transform 0.3s ease;
+}
+
+.uc-transition-slide-top:hover {
+    transform: translateY(-10px);
+}
+
+.uc-transition-slide-bottom {
+    transition: transform 0.3s ease;
+}
+
+.uc-transition-slide-bottom:hover {
+    transform: translateY(10px);
+}
+
+.uc-transition-toggle {
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.uc-transition-toggle-on-hover:hover .uc-transition-toggle,
+*:hover>.uc-transition-toggle {
+    opacity: 1;
+}
+
+/* ----------------------------------------------------------------
+ * Reduced Motion Support
+ * ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
